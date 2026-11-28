@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Don Michi · Micheladas y mariscos (ejemplo de TaPage)</title>
+<meta name="description" content="Página de ejemplo hecha por TaPage: micheladas, tostitos y mariscos con pedido por WhatsApp.">
+<meta name="theme-color" content="#0b0d0c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d0c;--card:#151a17;--card2:#1c2320;--ink:#f6f2e9;--muted:#a3ada7;--green:#2bd36b;--green-d:#13984a;--red:#ff4a36;--line:#26302b;--r:20px;--disp:'Anton',Impact,'Arial Narrow',sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:100px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+
+/* hero */
+header{position:relative;padding:20px 0 34px;background:radial-gradient(900px 420px at 85% -10%,rgba(43,211,107,.22),transparent 60%),radial-gradient(600px 400px at -10% 60%,rgba(255,74,54,.16),transparent 60%),var(--bg);overflow:hidden}
+.brandrow{display:flex;align-items:center;gap:12px}
+.logo{width:58px;height:58px;border-radius:50%;box-shadow:0 0 0 2px var(--green)}
+.status{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:999px}
+.status i{width:9px;height:9px;border-radius:50%;background:#777}
+.status.open i{background:var(--green);box-shadow:0 0 0 0 rgba(43,211,107,.7);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(43,211,107,0)}100%{box-shadow:0 0 0 0 rgba(43,211,107,0)}}
+h1{font-family:var(--disp);font-weight:400;font-size:clamp(46px,15.2vw,88px);line-height:.95;letter-spacing:.01em;margin-top:26px;text-transform:uppercase}
+h1 span{color:var(--green)}
+.lead{font-size:18px;color:#d9dfda;margin-top:14px;max-width:440px;line-height:1.4}
+.proof{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.proof span{font-size:13px;font-weight:700;background:rgba(255,255,255,.08);padding:7px 12px;border-radius:999px}
+.how{margin-top:22px}
+.how h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{display:flex;flex-direction:column;gap:3px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:14px 16px;cursor:pointer;transition:.18s}
+.mode b{font-size:18px}.mode small{color:var(--muted);font-size:13px}
+.mode.on{border-color:var(--green);background:#12261b}
+.mode.on b::after{content:" ✓";color:var(--green)}
+.cta{display:flex;gap:10px;margin-top:18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 22px;border:0;border-radius:16px;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none}
+.btn.main{flex:1;background:var(--green);color:#04210f;box-shadow:0 6px 0 var(--green-d)}
+.btn.main:active{transform:translateY(3px);box-shadow:0 3px 0 var(--green-d)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.heroimg{position:relative;margin-top:26px;border-radius:26px;overflow:hidden;aspect-ratio:16/11;border:1px solid var(--line)}
+.heroimg img{width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block}
+.heroimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(11,13,12,.85))}
+.heroimg em{position:absolute;left:16px;bottom:14px;z-index:2;font-style:normal;font-family:var(--disp);font-size:30px;letter-spacing:.03em}
+
+/* promo */
+.promo{margin:22px 0 0;display:flex;align-items:center;gap:14px;background:linear-gradient(100deg,#ff4a36,#d1281a);border-radius:var(--r);padding:16px 18px;position:relative;overflow:hidden}
+.promo b{font-family:var(--disp);font-weight:400;font-size:42px;line-height:.9;letter-spacing:.01em}
+.promo p{font-size:14px;line-height:1.3;font-weight:600}
+.promo small{display:block;opacity:.85;font-weight:500;margin-top:3px}
+.promo button{margin-left:auto;flex:none;background:#fff;color:#a41a0f;border:0;border-radius:12px;padding:11px 14px;font-weight:800;cursor:pointer}
+
+/* tabs */
+nav{position:sticky;top:0;z-index:6;background:rgba(11,13,12,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:26px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none;max-width:720px;margin:0 auto}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;background:transparent;border:1.5px solid var(--line);color:var(--ink);font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;cursor:pointer}
+.tab.on{background:var(--green);border-color:var(--green);color:#04210f}
+
+/* favoritos */
+h2.sec{font-family:var(--disp);font-weight:400;font-size:38px;letter-spacing:.02em;margin:28px 0 4px;text-transform:uppercase}
+.sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 12px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.fcard{flex:none;width:230px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.fcard img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.fcard>div{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.fcard h3{font-size:17px;line-height:1.15}
+.fcard .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+
+/* items */
+.item{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.thumb{flex:none;width:92px;height:92px;border-radius:14px;object-fit:cover;background:var(--card2);display:grid;place-items:center;font-size:36px}
+.body{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.body h3{font-size:18px;line-height:1.15}
+.body p{font-size:13.5px;color:var(--muted);line-height:1.35}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--red);color:#fff}
+.tag.g{background:#143823;color:var(--green)}
+.tag.a{background:#2a2412;color:#ffcf5a}
+.price{font-family:var(--disp);font-size:26px;letter-spacing:.02em;color:var(--green);line-height:1}
+.bot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px}
+.add{background:var(--ink);color:#0b0d0c;border:0;border-radius:12px;height:42px;padding:0 18px;font-weight:800;cursor:pointer}
+.add:active{transform:scale(.96)}
+.fcard .add{height:40px}
+
+/* info */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:12px}
+.card h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.card p{line-height:1.45}
+.coin{display:flex;gap:14px;align-items:center;background:linear-gradient(120deg,#0f2a1a,#12261b);border:1px solid #1d4a30}
+.coin .e{font-size:38px}
+.coin b{display:block;font-size:19px;margin-bottom:2px}
+.quotes{display:grid;gap:12px}
+blockquote{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;font-size:15.5px;line-height:1.45}
+blockquote cite{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--muted)}
+.big{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.big b{font-family:var(--disp);font-size:52px;font-weight:400;line-height:1;color:var(--green)}
+.hrs{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:15px}
+.hrs .c{color:var(--muted)}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.links .btn{min-height:50px;font-size:15px}
+.links .btn.line{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+footer{padding:30px 0 12px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+footer a{color:var(--green);font-weight:700}
+footer .age{max-width:460px;margin:0 auto 10px}
+
+/* barra carrito */
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px 16px;z-index:8;pointer-events:none}
+.bar button{pointer-events:auto;display:flex;justify-content:space-between;align-items:center;width:100%;max-width:688px;margin:0 auto;height:58px;padding:0 20px;border:0;border-radius:18px;background:var(--green);color:#04210f;font-weight:800;font-size:17px;box-shadow:0 12px 28px rgba(0,0,0,.5);cursor:pointer}
+.bar button:disabled{background:#2a332e;color:#8a948e;box-shadow:none}
+
+/* dialogs */
+dialog{border:0;border-radius:24px 24px 0 0;padding:0;width:100%;max-width:560px;margin:auto auto 0;background:#fff;color:#14171a}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.sheet{padding:20px 18px 24px;max-height:90vh;overflow:auto}
+.sheet h2{font-family:var(--disp);font-weight:400;font-size:32px;letter-spacing:.02em;line-height:1}
+.close{float:right;border:0;background:#eceeed;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}
+.opt{display:flex;align-items:center;gap:12px;padding:13px 14px;border:2px solid #e4e8e6;border-radius:14px;margin-top:8px;cursor:pointer;font-weight:700}
+.opt input{accent-color:#13984a;width:20px;height:20px}
+.opt:has(input:checked){border-color:#13984a;background:#eefaf2}
+.lbl{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5b6660;margin:14px 0 2px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #e8ece9}
+.ln small{display:block;color:#69746e;margin-top:2px}
+.qty{display:inline-flex;align-items:center;gap:6px;margin-top:6px}
+.qty button{width:34px;height:34px;border-radius:10px;border:1px solid #d6dcd8;background:#fff;font-size:18px;cursor:pointer}
+.qty span{min-width:22px;text-align:center;font-weight:800}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 4px}
+.tot b{font-family:var(--disp);font-weight:400;font-size:34px}
+.hint{font-size:13px;color:#5b6660;line-height:1.4}
+label.f{display:block;font-size:13px;font-weight:800;margin:12px 0 4px}
+.sheet input[type=text],.sheet textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1.5px solid #d6dcd8;border-radius:12px;background:#fff;color:#14171a}
+.sheet input.bad,.sheet textarea.bad{border-color:#d1281a}
+.age18{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;line-height:1.35;font-weight:600}
+.age18 input{width:20px;height:20px;margin-top:1px;accent-color:#13984a;flex:none}
+.age18.bad{color:#d1281a}
+.send{margin-top:16px;width:100%;height:56px;border:0;border-radius:16px;background:#13984a;color:#fff;font-weight:800;font-size:17px;cursor:pointer}
+.alt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.alt button{height:48px;border:1.5px solid #d6dcd8;background:#fff;border-radius:14px;font-weight:700;font-size:14px;cursor:pointer;color:#14171a}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#fff;color:#14171a;padding:12px 18px;border-radius:14px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+/* entrada */
+.in{opacity:0;transform:translateY(14px);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
+.in:nth-child(2){animation-delay:.08s}.in:nth-child(3){animation-delay:.16s}.in:nth-child(4){animation-delay:.24s}.in:nth-child(5){animation-delay:.32s}
+@keyframes up{to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(18px);transition:.6s cubic-bezier(.2,.7,.2,1)}
+.rv.show{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.in,.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media (min-width:640px){.rail{margin:0}.fcard{width:250px}}
+</style>
+<style id="tp-css">
+.tp-bar{position:relative;z-index:50;display:flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;background:#0b1522;color:#d7e0ea;font:600 12.5px/1.2 'DM Sans',system-ui,sans-serif}
+.tp-bar a,.tp-bar button{font:inherit;color:inherit;text-decoration:none}
+.tp-back{display:flex;align-items:center;gap:6px;font-weight:700;color:#fff}
+.tp-back b{color:#4dffb8;font-weight:700}
+.tp-mid{margin-left:auto;opacity:.65;white-space:nowrap}
+.tp-info{background:transparent;border:1px solid #2b3d52;border-radius:999px;padding:7px 12px;cursor:pointer}
+.tp-want{background:#4dffb8;color:#06231a!important;border-radius:999px;padding:8px 14px;font-weight:800}
+@media (max-width:520px){.tp-mid{display:none}.tp-info{margin-left:auto}}
+.tp-dlg{border:0;border-radius:22px;padding:0;width:min(440px,92vw);background:#0f1b2b;color:#fff;font-family:'DM Sans',system-ui,sans-serif}
+.tp-dlg::backdrop{background:rgba(0,0,0,.65)}
+.tp-in{padding:22px 22px 20px}
+.tp-in h3{font-size:22px;letter-spacing:-.02em;margin-bottom:6px}
+.tp-in p{color:#b9c6d4;line-height:1.45;font-size:15px}
+.tp-in ul{margin:12px 0 4px 0;padding-left:0;list-style:none;display:grid;gap:8px}
+.tp-in li{position:relative;padding-left:26px;font-size:15px;line-height:1.35}
+.tp-in li::before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;border-radius:50%;background:#4dffb8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.4l2.4 2.4 4.6-5' fill='none' stroke='%2306231a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px}
+.tp-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.tp-row a,.tp-row button{flex:1;min-width:140px;text-align:center;border:0;border-radius:14px;padding:14px 16px;font:800 15px 'DM Sans',sans-serif;cursor:pointer;text-decoration:none}
+.tp-p{background:#4dffb8;color:#06231a}.tp-s{background:#1a2b40;color:#fff}
+</style></head>
+<body>
+<div class="tp-bar" id="tpBar"><a class="tp-back" href="../">&larr; <span>Ta<b>Page</b></span></a><span class="tp-mid">Página de ejemplo</span><button class="tp-info" id="tpInfo">Qué incluye</button><a class="tp-want" href="https://wa.me/529622279811?text=Hola%2C%20vi%20el%20ejemplo%20de%20Don%20Michi%20%28micheladas%29%20en%20TaPage%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero una así</a></div>
+<dialog class="tp-dlg" id="tpDlg1"><div class="tp-in"><h3>Qué incluye esta página</h3><ul><li>Menú por categorías con favoritos y promo</li><li>Elegir cerveza / sabor al agregar</li><li>Carrito, Pick-Up o Delivery y pedido por WhatsApp</li><li>Confirmación de mayoría de edad para alcohol</li><li>Horario con «Abierto / Cerrado ahora»</li><li>Logo, colores y tipografía propios</li></ul><p style="margin-top:12px">Todo se adapta a tu negocio: tus colores, tu logo, tus productos y tus precios.</p><div class="tp-row"><a class="tp-p" href="https://wa.me/529622279811?text=Hola%2C%20vi%20el%20ejemplo%20de%20Don%20Michi%20%28micheladas%29%20en%20TaPage%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero una así</a><button class="tp-s" data-tpclose>Cerrar</button></div></div></dialog>
+<dialog class="tp-dlg" id="tpDlg2"><div class="tp-in"><h3>Esto es un ejemplo</h3><p>En tu negocio, el pedido le llegaría directo a <b>tu WhatsApp</b>, ya ordenado. Si quieres ver cómo llega, te lo enviamos de prueba a TaPage.</p><div class="tp-row"><button class="tp-p" id="tpGo">Ver cómo llega</button><button class="tp-s" data-tpclose>Cerrar</button></div></div></dialog>
+
+
+<header><div class="wrap">
+  <div class="brandrow in">
+    <img class="logo" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231f5a33%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d2a18%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22l%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%239c1a0b%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23ee4a22%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239c1a0b%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2258%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2252%22%20fill%3D%22none%22%20stroke%3D%22%23f3e7c9%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M82%2014L68%2066%22%20stroke%3D%22%232da2ff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M36%2048H84L77%20100Q76%20104%2072%20104H48Q44%20104%2043%20100Z%22%20fill%3D%22url%28%23l%29%22/%3E%3Cpath%20d%3D%22M36%2048H84L83%2058H37Z%22%20fill%3D%22%23c8301a%22/%3E%3Cpath%20d%3D%22M42%2062L46%2098%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.35%29%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cellipse%20cx%3D%2260%22%20cy%3D%2248%22%20rx%3D%2224%22%20ry%3D%224%22%20fill%3D%22%23f3e7c9%22/%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%2247%22%20r%3D%223%22%20fill%3D%22%23f2b24a%22/%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2245%22%20r%3D%223%22%20fill%3D%22%237bc144%22/%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%2247%22%20r%3D%223%22%20fill%3D%22%23f2b24a%22/%3E%3Ctext%20x%3D%2260%22%20y%3D%2286%22%20text-anchor%3D%22middle%22%20font-family%3D%22Anton%2CImpact%2Csans-serif%22%20font-size%3D%2215%22%20fill%3D%22%23f3e7c9%22%20letter-spacing%3D%221%22%3EDON%3C/text%3E%3Ctext%20x%3D%2260%22%20y%3D%22114%22%20text-anchor%3D%22middle%22%20font-family%3D%22Anton%2CImpact%2Csans-serif%22%20font-size%3D%2211%22%20fill%3D%22%23f3e7c9%22%20letter-spacing%3D%223%22%3EMICHI%3C/text%3E%3C/svg%3E" alt="Don Michi" width="58" height="58">
+    <div class="status" id="status"><i></i><span id="statusTxt">Horario</span></div>
+  </div>
+  <h1 class="in">Micheladas<br><span>bien servidas</span></h1>
+  <p class="lead in">Micheladas de 32 onzas, tostitos y mariscos. Arma tu pedido aquí y lo recibimos por WhatsApp.</p>
+  <div class="proof in"><span>🍺 32 onzas</span><span>🦐 Mariscos</span><span>🛵 Pick-Up y Delivery</span></div>
+
+  <div class="how in">
+    <h2>¿Cómo lo quieres?</h2>
+    <div class="modes" id="modes">
+      <button class="mode on" data-m="Pick-Up"><b>Pick-Up</b><small>Paso por mi pedido</small></button>
+      <button class="mode" data-m="Delivery"><b>Delivery</b><small>Lo llevan a mi casa</small></button>
+    </div>
+  </div>
+  <div class="cta in"><a class="btn main" href="#menu">Ver menú y pedir</a><a class="btn ghost" href="#visitanos">Ubicación</a></div>
+
+  <div class="heroimg rv"><img id="heroImg" alt="Michelada Don Michi" src="" alt="Michelada Don Michi"><em>Michelada Don Michi · 32 oz</em></div>
+
+  <div class="promo rv" id="promoBox">
+    <b>2 × $189</b>
+    <p>Para compartir: 1 tostito de aguachile + 1 de ceviche<small>Hasta agotar existencias</small></p>
+    <button id="promoBtn">Agregar</button>
+  </div>
+</div></header>
+
+<nav><div class="tabs" id="tabs"></div></nav>
+
+<main class="wrap" id="menu">
+  <section id="favs">
+    <h2 class="sec">Favoritos</h2>
+    <p class="sub">Los que más piden. Desliza →</p>
+    <div class="rail" id="rail"></div>
+  </section>
+  <div id="cats"></div>
+</main>
+
+<div class="wrap">
+  <section class="rv">
+    <div class="card coin"><div class="e">🪙</div><div><b>Puntos Don Michi</b><span style="color:#cfe9d9;font-size:14.5px;line-height:1.4">Cada compra suma puntos que luego cambias por premios.</span></div></div>
+  </section>
+
+
+  <section class="rv" id="visitanos">
+    <h2 class="sec">Visítanos</h2>
+    <div class="card"><h3>Dirección</h3><p>Aquí va la dirección de tu negocio, con calle, colonia y ciudad.</p></div>
+    <div class="card"><h3>Horario</h3>
+      <div class="hrs" id="hrs"></div>
+    </div>
+    <div class="links">
+      <a class="btn main" style="grid-column:1/-1" href="#" data-demo="el mapa de tu negocio">Abrir en Google Maps</a>
+      <a class="btn line" href="#" data-demo="tu Instagram">Instagram</a>
+      <a class="btn line" href="#" data-demo="tu Facebook">Facebook</a>
+      <a class="btn line" href="#" data-demo="tu TikTok">TikTok</a>
+      <a class="btn line" href="#" data-demo="tu Messenger">Messenger</a>
+    </div>
+  </section>
+</div>
+
+<footer class="wrap">
+  <p class="age">Venta de bebidas con alcohol solo a mayores de 18 años. Consume con responsabilidad.</p>
+  <p><b>Don Michi</b> · Micheladas Pick-Up &amp; Delivery</p>
+  <p id="draftNote" hidden>Página de ejemplo hecha por TaPage. Negocio, productos y precios ficticios.</p>
+  <p>Página de ejemplo hecha por <a id="autor" href="#" target="_blank" rel="noopener">TaPage</a></p>
+</footer>
+
+<div class="bar"><button id="openCart" disabled><span id="barCount">Tu pedido está vacío</span><span id="barTotal"></span></button></div>
+<div class="toast" id="toast" role="status"></div>
+
+<!-- elegir opción (cerveza / sabor) -->
+<dialog id="optDlg"><div class="sheet">
+  <button class="close" data-close="optDlg" aria-label="Cerrar">×</button>
+  <h2 id="optTitle">Elige</h2>
+  <p class="hint" id="optHint"></p>
+  <div id="optList"></div>
+  <button class="send" id="optOk">Agregar al pedido</button>
+</div></dialog>
+
+<!-- pedido -->
+<dialog id="dlg"><div class="sheet">
+  <button class="close" data-close="dlg" aria-label="Cerrar">×</button>
+  <h2>Tu pedido</h2>
+  <div id="lines"></div>
+  <div class="tot"><span>Total</span><b id="total"></b></div>
+  <p class="hint" id="envNote">El costo de envío se confirma por WhatsApp según tu zona.</p>
+
+  <div class="lbl">¿Cómo lo quieres?</div>
+  <label class="opt"><input type="radio" name="tipo" value="Pick-Up" checked> Pick-Up · paso por mi pedido</label>
+  <label class="opt"><input type="radio" name="tipo" value="Delivery"> Delivery · a mi domicilio</label>
+
+  <label class="f" for="nombre">Tu nombre</label>
+  <input type="text" id="nombre" autocomplete="name" placeholder="¿Cómo te llamas?">
+  <div id="dirWrap" hidden>
+    <label class="f" for="dir">Dirección de entrega</label>
+    <input type="text" id="dir" autocomplete="street-address" placeholder="Calle, número, colonia y referencias">
+    <p class="hint" style="margin-top:6px">Después de enviar, puedes compartirnos tu ubicación en el chat para llegar más rápido.</p>
+  </div>
+  <label class="f" for="notas">Notas (opcional)</label>
+  <textarea id="notas" rows="2" placeholder="Ej. sin picante, extra limón…"></textarea>
+
+  <label class="age18" id="ageBox" hidden><input type="checkbox" id="age"> Confirmo que soy mayor de 18 años (tu pedido incluye bebidas con alcohol).</label>
+
+  <button class="send" id="sendWA">Enviar pedido por WhatsApp</button>
+  <div class="hint" style="text-align:center;margin-top:10px">¿Prefieres otro chat? Copiamos tu pedido para que lo pegues:</div>
+  <div class="alt"><button id="sendMS">Messenger</button><button id="sendIG">Instagram</button></div>
+  <p class="hint" style="text-align:center;margin-top:12px" id="closedNote" hidden></p>
+</div></dialog>
+
+<script>
+/* ===== CONFIGURACIÓN ===== */
+const WHATSAPP = "529622279811";   // 52 + 10 dígitos. Número que recibe los pedidos (por ahora el de pruebas).
+                                   // Al aprobarse: el del negocio -> "529625204892"
+const NEGOCIO  = "Don Michi";
+const AUTOR    = "TaPage";
+const AUTOR_WA = "529622279811";
+const BORRADOR = true;             // true mientras el negocio no apruebe
+const MESSENGER = "#";
+const INSTAGRAM = "#";
+/* Horario: 0=domingo ... 6=sábado. [abre, cierra] en horas. null = cerrado. (Confirmar martes con el negocio) */
+const HORARIO = {0:[12,21],1:[12,21],2:[12,21],3:[12,21],4:[12,21],5:[12,22],6:[12,22]};
+const DIAS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+
+const CERVEZAS = ["Victoria","Modelo","Pacífico Clara","Pacífico Suave","Michelob Ultra"];
+/* ===== Ilustraciones (vector) ===== */
+function rnd(s){return function(){s=(s*9301+49297)%233280;return s/233280}}
+function pile(seed,cx,cy,rx,ry,n,cols,a,b){var r=rnd(seed),o="";for(var i=0;i<n;i++){var an=r()*6.283,d=Math.sqrt(r()),x=cx+Math.cos(an)*rx*d,y=cy+Math.sin(an)*ry*d,c=cols[Math.floor(r()*cols.length)],q=a+r()*(b-a);o+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="'+q.toFixed(1)+'" ry="'+(q*.72).toFixed(1)+'" fill="'+c+'" transform="rotate('+((r()*180)|0)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/>'}return o}
+function dots(seed,x0,y0,w,h,n,cols){var r=rnd(seed),o="";for(var i=0;i<n;i++){o+='<circle cx="'+(x0+r()*w).toFixed(1)+'" cy="'+(y0+r()*h).toFixed(1)+'" r="'+(1+r()*1.6).toFixed(1)+'" fill="'+cols[Math.floor(r()*cols.length)]+'"/>'}return o}
+var BG='<defs><linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#35693a"/><stop offset=".75" stop-color="#173a22"/></linearGradient><linearGradient id="tb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3935f"/><stop offset="1" stop-color="#7a5230"/></linearGradient><linearGradient id="liq" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a1407"/><stop offset=".45" stop-color="#e0431f"/><stop offset="1" stop-color="#8a1407"/></linearGradient><linearGradient id="bag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f8a36"/><stop offset=".4" stop-color="#58c24f"/><stop offset="1" stop-color="#2a7a31"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation="6"/></filter></defs><rect width="240" height="240" fill="url(#bgg)"/><g filter="url(#bl)" opacity=".5"><circle cx="30" cy="40" r="26" fill="#8fe08a"/><circle cx="196" cy="30" r="30" fill="#b8f08a"/><circle cx="214" cy="120" r="22" fill="#5fc46c"/><circle cx="60" cy="120" r="20" fill="#7fd47a"/></g><rect y="176" width="240" height="64" fill="url(#tb)"/><g stroke="rgba(60,35,15,.35)" stroke-width="1.2"><path d="M0 196H240M0 214H240M0 232H240"/><path d="M60 176V196M170 196V214M90 214V232M200 214V232"/></g>';
+var TOP={
+ chips:function(){return '<polygon points="98,96 128,96 112,56" fill="#f08a1c"/><polygon points="116,96 146,96 134,60" fill="#e8740f" transform="rotate(14 130 96)"/><polygon points="86,96 112,96 98,64" fill="#ffa63a" transform="rotate(-18 98 96)"/><g transform="translate(150 90)"><path d="M-17 0A17 17 0 0 1 17 0Z" fill="#6bb43a"/><path d="M-13 0A13 13 0 0 1 13 0Z" fill="#c8e67a"/><path d="M0 0V-13M-9 0L-6 -9M9 0L6 -9" stroke="#eef6c8" stroke-width="1.4"/></g><circle cx="96" cy="88" r="7" fill="#e23a6b"/>'},
+ agu:function(){return pile(5,120,88,42,13,46,["#f6a9a0","#ee8a7e","#7fbf5a","#7a3a7c","#d6e8a0"],3.5,6.5)+'<polygon points="92,96 112,96 100,64" fill="#e8c789" transform="rotate(-12 100 96)"/><polygon points="128,96 150,96 140,66" fill="#dcb774" transform="rotate(10 140 96)"/>'},
+ cam:function(){var sh=function(x,y,r){return '<g transform="translate('+x+' '+y+') rotate('+r+')"><path d="M-15 5C-15 -11 11 -15 15 0C17 9 8 13 1 8" stroke="#f08a55" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-12 -5C-6 -10 4 -10 9 -4" stroke="#ffc9a0" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><path d="M15 2l9 -3l-3 8z" fill="#e0643a"/></g>'};return pile(9,120,92,44,10,30,["#d9a35b","#c98e42"],3,4.5)+'<polygon points="86,98 104,98 94,72" fill="#74bf3e" transform="rotate(-14 94 98)"/><polygon points="136,98 156,98 146,72" fill="#66b035" transform="rotate(16 146 98)"/>'+sh(104,82,-12)+sh(134,80,10)+sh(120,70,0)},
+ cev:function(){return pile(7,120,88,42,13,50,["#e23b2b","#f6f1e6","#7bc144","#f2c14e","#fff"],3,5.5)+'<polygon points="92,96 112,96 100,62" fill="#e8c789" transform="rotate(-10 100 96)"/><polygon points="130,96 152,96 142,66" fill="#dcb774" transform="rotate(12 142 96)"/>'}
+};
+function cup(kind,vb){var rim=dots(3,74,94,92,13,26,["#f2b24a","#7a1408","#e8541f","#fff1c9"]);
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(vb||"0 0 240 240")+'" preserveAspectRatio="xMidYMid slice">'+BG+'<ellipse cx="120" cy="208" rx="54" ry="8" fill="#000" opacity=".3"/><path d="M138 20L124 112" stroke="#2da2ff" stroke-width="7" stroke-linecap="round"/><path d="M138 20L136 34" stroke="#7cc4ff" stroke-width="7" stroke-linecap="round"/><path d="M72 92H168L156 204Q155 210 149 210H91Q85 210 84 204Z" fill="url(#liq)"/><path d="M72 92H168L166.4 110H73.6Z" fill="#b5240f"/>'+rim+'<path d="M82 114L90 200" stroke="rgba(255,255,255,.3)" stroke-width="8" stroke-linecap="round"/><path d="M156 116L150 196" stroke="rgba(0,0,0,.18)" stroke-width="6" stroke-linecap="round"/><circle cx="120" cy="156" r="17" fill="#f6efe0"/><text x="120" y="162" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="17" fill="#7a1408">DM</text><ellipse cx="120" cy="92" rx="48" ry="6" fill="#c8301a"/>'+TOP[kind]()+'</svg>'}
+function bag(kind,vb){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(vb||"0 0 240 240")+'" preserveAspectRatio="xMidYMid slice">'+BG+'<ellipse cx="120" cy="206" rx="56" ry="8" fill="#000" opacity=".3"/><g>'+TOP[kind]().replace(/translate\(150 90\)/,"translate(150 84)")+'</g><path d="M66 86L74 80L82 88L92 80L102 88L112 80L122 88L132 80L142 88L152 80L162 88L170 80L176 86L168 204Q167 210 160 210H80Q73 210 72 204Z" fill="url(#bag)"/><path d="M80 100L86 200" stroke="rgba(255,255,255,.3)" stroke-width="8" stroke-linecap="round"/><circle cx="122" cy="150" r="24" fill="#f6efe0"/><text x="122" y="157" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="22" fill="#7a1408">DM</text><path d="M72 128H172" stroke="rgba(255,255,255,.25)" stroke-width="2"/></svg>'}
+function plato(kind,vb){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(vb||"0 0 240 240")+'" preserveAspectRatio="xMidYMid slice">'+BG+'<ellipse cx="120" cy="200" rx="92" ry="14" fill="#000" opacity=".3"/><ellipse cx="120" cy="172" rx="94" ry="30" fill="#e9e5dc"/><ellipse cx="120" cy="168" rx="86" ry="26" fill="#faf8f2"/><ellipse cx="120" cy="168" rx="70" ry="19" fill="#efece4"/>'+pile(kind=="ceviche"?11:4,120,156,60,18,kind=="ceviche"?90:96,kind=="ceviche"?["#e23b2b","#f6f1e6","#7bc144","#f2c14e","#fff"]:["#f6a9a0","#ee8a7e","#7fbf5a","#7a3a7c","#d6e8a0","#f4c89a"],4,7)+(kind=="mix"?pile(21,120,146,34,10,24,["#f08a55","#ffb27a"],5,7):'')+'<polygon points="70,150 96,150 82,118" fill="#e8c789" transform="rotate(-14 82 150)"/><polygon points="146,148 174,148 160,116" fill="#dcb774" transform="rotate(12 160 148)"/></svg>'}
+function cono(col,vb){var sh=function(x,y,r){return '<g transform="translate('+x+' '+y+') rotate('+r+')"><path d="M-9 3C-9 -7 7 -9 9 0C10 6 5 8 1 5" stroke="#f08a55" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-6 -3C-2 -6 3 -6 6 -2" stroke="#ffc9a0" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/></g>'};
+ var fr="";var r=rnd(3);for(var i=0;i<9;i++){var x=92+i*7,a=(r()*24-12)|0;fr+='<rect x="'+x+'" y="'+(58+r()*16).toFixed(0)+'" width="6" height="52" rx="2" fill="'+(i%2?"#f2c14e":"#e8aa2e")+'" transform="rotate('+a+' '+x+' 110)"/>'}
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(vb||"0 0 240 240")+'" preserveAspectRatio="xMidYMid slice">'+BG+'<ellipse cx="120" cy="208" rx="46" ry="7" fill="#000" opacity=".3"/>'+fr+'<g stroke="#b88a52" stroke-width="3" stroke-linecap="round"><path d="M102 100L82 18"/><path d="M120 100V10"/><path d="M138 100L158 18"/></g>'+sh(86,34,-14)+sh(90,56,-14)+sh(120,26,0)+sh(120,50,0)+sh(154,34,14)+sh(150,56,14)+'<path d="M82 100H158L134 208Q133 212 129 212H111Q107 212 106 208Z" fill="#f4ecdc"/><path d="M92 100H110L116 212H111Q107 212 106 208Z" fill="'+col+'" opacity=".9"/><path d="M130 100H148L128 212H124Z" fill="'+col+'" opacity=".9"/><ellipse cx="120" cy="100" rx="38" ry="6" fill="#d8cdb5"/></svg>'}
+var ART={cup:cup,bag:bag,plato:plato,cono:cono};
+function art(i,vb){var a=i.art;if(!a)return "";return ART[a[0]](a[1],vb)}
+
+const SPEC={mm:["cup","chips"],ma:["cup","agu"],mc:["cup","cam"],mv:["cup","cev"],pc:["bag","cam"],ps:["cup","cam"],ta:["bag","agu"],tv:["bag","cev"],tc:["bag","cam"],tm:["bag","chips"],c1:["cono","#e5a02b"],c2:["cono","#e0476f"],c3:["cono","#6a4fb0"],c4:["cono","#e8541f"],pa:["plato","agu"],pv:["plato","ceviche"],pb:["plato","mix"]};
+const IMG={};Object.keys(SPEC).forEach(k=>{IMG[k]="data:image/svg+xml;utf8,"+encodeURIComponent(ART[SPEC[k][0]](SPEC[k][1]))});
+IMG.hero=IMG.ma;
+
+/* ===== MENÚ (precios de Uber Eats y Google, coinciden) ===== */
+const MENU = [
+ {id:"micheladas",nombre:"Micheladas",sub:"32 onzas, con la cerveza que elijas.",items:[
+  {id:"m-mix",n:"Michelada Mix",p:165,img:"mm",pop:1,opt:{t:"Elige tu cerveza",l:CERVEZAS},alc:1,d:"Salsas de la casa, jícama, pepino, cacahuates, dulces enchilados, tajín y Doritos."},
+  {id:"m-agu",n:"Michelada con Aguachile",p:175,img:"ma",opt:{t:"Elige tu cerveza",l:CERVEZAS},alc:1,d:"Camarón curtido en limón, pepino, cebolla morada, chile y tostadas."},
+  {id:"m-cam",n:"Michelada con Camarón",p:185,img:"mc",opt:{t:"Elige tu cerveza",l:CERVEZAS},alc:1,d:"Camarones cocidos bañados en salsas, cacahuates y tajín."},
+  {id:"m-cev",n:"Michelada con Ceviche",p:175,img:"mv",opt:{t:"Elige tu cerveza",l:CERVEZAS},alc:1,d:"Pescado y camarón en limón, tomate, cebolla, cilantro y tostadas."}
+ ]},
+ {id:"premium",nombre:"Premium",sub:"Para los que llegan con hambre.",items:[
+  {id:"p-dc",n:"Don Camarón",p:245,img:"pc",opt:{t:"Elige tu cerveza",l:CERVEZAS},alc:1,mar:1,d:"32 onzas con salsas de la casa y una porción grande de camarones bañados."},
+  {id:"p-dm",n:"Doña Michi",p:260,img:"ps",opt:{t:"Elige tu cerveza",l:CERVEZAS},alc:1,mar:1,d:"44 onzas, dos cervezas, salsas y camarones grandes con tajín."}
+ ]},
+ {id:"tostitos",nombre:"Tostitos",sub:"Sin alcohol.",items:[
+  {id:"t-agu",n:"Tostito con Aguachile",p:155,img:"ta",pop:1,d:"Camarón curtido en limón, pepino, cebolla morada y chile."},
+  {id:"t-cev",n:"Tostito con Ceviche",p:155,img:"tv",d:"Tostito crujiente cubierto con ceviche fresco."},
+  {id:"t-cam",n:"Tostito de Camarón",p:175,img:"tc",mar:1,d:"Salsas, camarones cocidos, cacahuates y tajín."},
+  {id:"t-mix",n:"Tostito Mix",p:145,img:"tm",d:"Jícama, pepino, cacahuate y dulces enchilados."}
+ ]},
+ {id:"cono",nombre:"Conos",sub:"Brochetas de camarón con papas crujientes.",items:[
+  {id:"c-taj",n:"Cono Tajín",p:165,img:"c1",mar:1,d:"3 brochetas de camarón con salsa tajín y papas crujientes."},
+  {id:"c-fre",n:"Cono Fresa-Mango",p:165,img:"c2",mar:1,d:"3 brochetas de camarón con salsa de fresa y mango."},
+  {id:"c-mor",n:"Cono Mora Azul",p:165,img:"c3",mar:1,d:"3 brochetas de camarón con salsa de mora azul."},
+  {id:"c-esp",n:"Cono Especial",p:195,img:"c4",opt:{t:"Elige tu sabor",l:["Aguachile","Ceviche"]},d:"Aguachile o ceviche. Sin alcohol."}
+ ]},
+ {id:"platos",nombre:"Platos",sub:"Para compartir o para ti solo.",items:[
+  {id:"pl-agu",n:"Plato de Aguachile",p:260,img:"pa",pop:1,mar:1,d:"Camarón curtido en limón, pepino, cebolla morada y chile."},
+  {id:"pl-cev",n:"Plato de Ceviche",p:260,img:"pv",mar:1,d:"Pescado, camarón, tomate, cebolla, cilantro y tajín."},
+  {id:"pl-big",n:"Plato Grande",p:285,img:"pb",mar:1,d:"Aguachile, ceviche y camarón en un solo plato. Sin alcohol."}
+ ]},
+ {id:"extras",nombre:"Extras",sub:"Sin alcohol.",items:[
+  {id:"x-agu",n:"Aguachile extra",p:60,e:"➕"},
+  {id:"x-cam",n:"Camarón extra",p:70,e:"➕",mar:1},
+  {id:"x-cev",n:"Ceviche extra",p:55,e:"➕"}
+ ]}
+];
+const FAVS=["m-mix","t-agu","pl-agu","t-cam"];
+const PROMO={id:"promo",n:"Promo para compartir",p:189,d:"1 tostito de aguachile + 1 tostito de ceviche"};
+
+/* ===== utilidades ===== */
+const $=(s,r=document)=>r.querySelector(s);
+const money=n=>"$"+Number(n).toLocaleString("es-MX");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ALL=MENU.flatMap(c=>c.items);
+let cart=[],modo="Pick-Up";
+
+/* ===== estado del negocio ===== */
+function hh(h){const p=h>=12?"p.m.":"a.m.";return ((h+11)%12+1)+":00 "+p}
+function pintarHorario(){
+  $("#hrs").innerHTML=[3,4,5,6,0,1,2].map(d=>`<span>${DIAS[d]}</span><span class="${HORARIO[d]?"":"c"}">${HORARIO[d]?hh(HORARIO[d][0])+" – "+hh(HORARIO[d][1]):"Cerrado"}</span>`).join("");
+  const now=new Date(),d=now.getDay(),h=now.getHours()+now.getMinutes()/60,H=HORARIO[d];
+  const st=$("#status");
+  if(H&&h>=H[0]&&h<H[1]){st.classList.add("open");$("#statusTxt").textContent="Abierto · cierra "+hh(H[1]);return true}
+  let txt="Cerrado ahora";for(let i=0;i<7;i++){const dd=(d+(H&&h<H[0]&&i==0?0:i+(i==0?1:1)-(i==0?0:0)))%7;}
+  for(let i=(H&&h<H[0])?0:1;i<8;i++){const dd=(d+i)%7;if(HORARIO[dd]){txt="Cerrado · abre "+(i==0?"hoy":i==1?"mañana":DIAS[dd].toLowerCase())+" "+hh(HORARIO[dd][0]);break}}
+  $("#statusTxt").textContent=txt;return false}
+const abierto=pintarHorario();
+
+/* ===== pintar menú ===== */
+function thumb(i){return i.img?`<img class="thumb" src="${IMG[i.img]}" alt="${esc(i.n)}" loading="lazy">`:`<div class="thumb" aria-hidden="true">${i.e||"🍹"}</div>`}
+function tags(i){return (i.pop?'<span class="tag">Popular</span>':'')+(i.alc?'<span class="tag a">Con alcohol</span>':'')+(i.mar?'<span class="tag g">🦐 Mariscos</span>':'')}
+$("#cats").innerHTML=MENU.map(c=>`<section class="cat rv" id="${c.id}" data-n="${esc(c.nombre)}">
+  <h2 class="sec">${esc(c.nombre)}</h2>${c.sub?`<p class="sub">${esc(c.sub)}</p>`:""}
+  ${c.items.map(i=>`<article class="item">${thumb(i)}<div class="body"><div class="tags">${tags(i)}</div><h3>${esc(i.n)}</h3>${i.d?`<p>${esc(i.d)}</p>`:""}<div class="bot"><span class="price">${money(i.p)}</span><button class="add" data-id="${i.id}">Agregar</button></div></div></article>`).join("")}
+</section>`).join("");
+$("#rail").innerHTML=FAVS.map(id=>{const i=ALL.find(x=>x.id===id);return `<article class="fcard"><img src="${IMG[i.img]}" alt="${esc(i.n)}" loading="lazy"><div><h3>${esc(i.n)}</h3><div class="row"><span class="price">${money(i.p)}</span><button class="add" data-id="${i.id}">Agregar</button></div></div></article>`}).join("");
+$("#tabs").innerHTML=[["favs","Favoritos"],...MENU.map(c=>[c.id,c.nombre])].map((t,k)=>`<button class="tab ${k?"":"on"}" data-t="${t[0]}">${esc(t[1])}</button>`).join("");
+
+/* tabs: salto suave + marca activa (sin mover la página hacia arriba) */
+const tabsEl=$("#tabs");
+function centerTab(t){const dx=t.getBoundingClientRect().left-tabsEl.getBoundingClientRect().left;const target=tabsEl.scrollLeft+dx-(tabsEl.clientWidth-t.offsetWidth)/2;if(Math.abs(tabsEl.scrollLeft-target)>4)tabsEl.scrollTo({left:target,behavior:"auto"})}
+tabsEl.addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;const el=document.getElementById(b.dataset.t);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-72,behavior:"smooth"})});
+const secs=["favs",...MENU.map(c=>c.id)].map(id=>document.getElementById(id));
+function activa(){const y=scrollY+120;let cur=secs[0];secs.forEach(s=>{if(s.offsetTop<=y)cur=s});
+  tabsEl.querySelectorAll(".tab").forEach(t=>{const on=t.dataset.t===cur.id;if(on&&!t.classList.contains("on"))centerTab(t);t.classList.toggle("on",on)})}
+let tick=false;addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(()=>{activa();tick=false})}},{passive:true});
+
+/* aparición suave */
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll(".rv").forEach(el=>io.observe(el))}else document.querySelectorAll(".rv").forEach(el=>el.classList.add("show"));
+
+/* ===== pick-up / delivery ===== */
+function setModo(m){modo=m;document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+  const r=document.querySelector(`input[name=tipo][value="${m}"]`);if(r)r.checked=true;syncTipo()}
+function syncTipo(){const del=document.querySelector("input[name=tipo]:checked").value==="Delivery";modo=del?"Delivery":"Pick-Up";$("#dirWrap").hidden=!del;$("#envNote").hidden=!del}
+$("#modes").addEventListener("click",e=>{const b=e.target.closest(".mode");if(b)setModo(b.dataset.m)});
+document.querySelectorAll("input[name=tipo]").forEach(r=>r.addEventListener("change",()=>{setModo(r.value)}));
+syncTipo();
+
+/* ===== agregar ===== */
+let pend=null;
+function addToCart(item,op){const f=cart.find(l=>l.id===item.id&&l.op===(op||""));if(f)f.q++;else cart.push({id:item.id,n:item.n,p:item.p,op:op||"",alc:!!item.alc,q:1});actualizar();toast("Agregado: "+item.n)}
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".add");if(!b||!b.dataset.id)return;
+  const it=ALL.find(x=>x.id===b.dataset.id);if(!it)return;
+  if(it.opt){pend=it;$("#optTitle").textContent=it.n;$("#optHint").textContent=it.opt.t;
+    $("#optList").innerHTML=it.opt.l.map((o,k)=>`<label class="opt"><input type="radio" name="op" value="${esc(o)}" ${k?"":"checked"}> ${esc(o)}</label>`).join("");$("#optDlg").showModal()}
+  else addToCart(it)});
+$("#optOk").onclick=()=>{const v=document.querySelector("input[name=op]:checked");addToCart(pend,v?v.value:"");$("#optDlg").close()};
+$("#promoBtn").onclick=()=>{addToCart({...PROMO},"")};
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.close).close());
+["dlg","optDlg"].forEach(id=>{const d=document.getElementById(id);d.addEventListener("click",e=>{if(e.target===d)d.close()})});
+
+/* ===== carrito ===== */
+function total(){return cart.reduce((a,l)=>a+l.p*l.q,0)}
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),1500)}
+function actualizar(){const n=cart.reduce((a,l)=>a+l.q,0);
+  $("#openCart").disabled=!n;$("#barCount").textContent=n?`Ver mi pedido (${n})`:"Tu pedido está vacío";$("#barTotal").textContent=n?money(total()):"";
+  if($("#dlg").open)pintarCarrito()}
+function pintarCarrito(){
+  $("#lines").innerHTML=cart.map((l,i)=>`<div class="ln"><div><b>${esc(l.n)}</b>${l.op?`<small>${esc(l.op)}</small>`:""}<div class="qty"><button data-i="${i}" data-a="-" aria-label="Quitar uno">−</button><span>${l.q}</span><button data-i="${i}" data-a="+" aria-label="Agregar uno">+</button></div></div><b>${money(l.p*l.q)}</b></div>`).join("");
+  $("#total").textContent=money(total());$("#ageBox").hidden=!cart.some(l=>l.alc)}
+$("#lines").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const l=cart[b.dataset.i];l.q+=b.dataset.a==="+"?1:-1;if(l.q<=0)cart.splice(b.dataset.i,1);actualizar();if(!cart.length)$("#dlg").close()});
+$("#openCart").onclick=()=>{setModo(modo);pintarCarrito();
+  const cn=$("#closedNote");cn.hidden=abierto;cn.textContent="Ahora estamos cerrados. Puedes enviar tu pedido y lo atendemos en cuanto abramos.";
+  $("#dlg").showModal()};
+
+/* ===== enviar ===== */
+function validar(){
+  const nom=$("#nombre").value.trim(),del=modo==="Delivery",dir=$("#dir").value.trim();let ok=true;
+  if(!nom){$("#nombre").classList.add("bad");$("#nombre").focus();ok=false}
+  else if(del&&!dir){$("#dir").classList.add("bad");$("#dir").focus();ok=false}
+  else if(cart.some(l=>l.alc)&&!$("#age").checked){$("#ageBox").classList.add("bad");ok=false}
+  return ok}
+function mensaje(){
+  let m=`Hola, quiero hacer un pedido en ${NEGOCIO}:\n\n`;
+  cart.forEach(l=>m+=`• ${l.q} × ${l.n}${l.op?` (${l.op})`:""} · ${money(l.p*l.q)}\n`);
+  m+=`\nTotal: ${money(total())}${modo==="Delivery"?" (sin envío)":""}\nTipo: ${modo}\nNombre: ${$("#nombre").value.trim()}`;
+  if(modo==="Delivery")m+=`\nDirección: ${$("#dir").value.trim()}`;
+  const n=$("#notas").value.trim();if(n)m+=`\nNotas: ${n}`;
+  m+=`\n\nQuedo al pendiente del total final y la forma de pago.`;return m}
+["#nombre","#dir"].forEach(s=>$(s).addEventListener("input",e=>e.target.classList.remove("bad")));
+$("#age").addEventListener("change",()=>$("#ageBox").classList.remove("bad"));
+const movil=()=>/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+$("#sendWA").onclick=()=>{if(!validar())return;
+  if(!WHATSAPP){alert("Falta configurar el número de WhatsApp.");return}
+  const url="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(mensaje());
+  demoConfirm(function(){const u="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("[PEDIDO DE PRUEBA · ejemplo Don Michi]\n"+mensaje());if(movil())location.href=u;else window.open(u,"_blank","noopener")})};
+async function copiar(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}a.remove();return ok}}
+function viaChat(url,nombre){return async()=>{if(!validar())return;const ok=await copiar(mensaje());toast(ok?"Pedido copiado. Pégalo en el chat de "+nombre:"Copia tu pedido y envíalo por "+nombre);setTimeout(()=>{window.open(url,"_blank","noopener")},ok?900:0)}}
+$("#sendMS").onclick=$("#sendIG").onclick=()=>{if(!validar())return;demoConfirm(function(){const u="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("[PEDIDO DE PRUEBA · ejemplo Don Michi]\n"+mensaje());if(movil())location.href=u;else window.open(u,"_blank","noopener")})};
+$("#heroImg").src=IMG.hero;
+document.addEventListener("click",e=>{const a=e.target.closest("[data-demo]");if(a){e.preventDefault();toast("Aquí va "+a.dataset.demo)}});
+
+$("#draftNote").hidden=false;
+$("#autor").textContent=AUTOR;
+$("#autor").href="https://wa.me/"+AUTOR_WA+"?text="+encodeURIComponent("Hola, vi el ejemplo de "+NEGOCIO+" en TaPage y me interesa una página para mi negocio.");
+</script>
+<script>(function(){
+var d1=document.getElementById('tpDlg1'),d2=document.getElementById('tpDlg2'),pend=null;
+document.getElementById('tpInfo').onclick=function(){d1.showModal()};
+document.querySelectorAll('[data-tpclose]').forEach(function(b){b.onclick=function(){b.closest('dialog').close()}});
+[d1,d2].forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)d.close()})});
+document.getElementById('tpGo').onclick=function(){d2.close();if(pend)pend();pend=null};
+window.demoConfirm=function(fn){pend=fn;d2.showModal()};
+})();</script></body>
+</html>
