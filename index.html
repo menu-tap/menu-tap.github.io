@@ -106,12 +106,32 @@ footer{padding:34px 0 40px;border-top:1px solid rgba(255,255,255,.06);color:var(
 .wa{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--mint);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.4)}
 .wa svg{width:30px;height:30px;fill:#06231a}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.flow{display:grid;gap:10px;margin-top:24px;position:relative}
+@media(min-width:760px){.flow{grid-template-columns:repeat(4,1fr)}}
+.fs{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;text-align:center;position:relative}
+.fs svg{width:46px;height:46px;stroke:var(--mint);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
+.fs b{display:block;font-family:var(--h);font-size:15.5px;font-weight:600}
+.fs span{display:block;color:var(--muted);font-size:13.5px;margin-top:3px}
+@media(min-width:760px){.fs:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:42%;color:var(--mint);font-size:20px;z-index:2}}
+.pks{display:grid;gap:14px;margin-top:26px}
+@media(min-width:900px){.pks{grid-template-columns:repeat(3,1fr)}}
+.pk{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px;position:relative}
+.pk.rec{border:2px solid var(--mint);background:linear-gradient(170deg,#15304a,#12233a)}
+.pk .rb{position:absolute;top:-12px;right:18px;background:var(--mint);color:#06231a;font:700 11.5px var(--h);letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.pk h3{font-family:var(--h);font-size:22px;font-weight:700;letter-spacing:-.02em}
+.pk .d{color:var(--muted);font-size:14.5px;margin-top:-6px}
+.pk ul{padding:0;list-style:none;display:grid;gap:8px;font-size:15px;color:#d6e2ee}
+.pk li{display:flex;gap:10px}
+.pk li::before{content:"✓";color:var(--mint);font-weight:800;flex:none}
+.pk .pr{font-family:var(--h);font-weight:700;font-size:15px;color:var(--mint);margin-top:auto}
+.pk .btn{min-height:50px;font-size:15px;box-shadow:none}
 </style>
 </head>
 <body>
 <nav class="top"><div class="wrap">
   <a class="logo" href="#" aria-label="TaPage"><svg width="22" height="36" viewBox="20 2 200 326" xmlns="http://www.w3.org/2000/svg" overflow="visible"><defs><linearGradient id="gs2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6bffc6"/><stop offset="1" stop-color="#14d98a"/></linearGradient><linearGradient id="sc2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10283a"/><stop offset="1" stop-color="#0b1a28"/></linearGradient><filter id="gl2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter></defs><rect x="30" y="12" width="190" height="306" rx="50" fill="url(#sc2)" stroke="url(#gs2)" stroke-width="13"/><rect x="104" y="34" width="42" height="9" rx="4.5" fill="#6bffc6" opacity=".75"/><rect x="62" y="70" width="126" height="64" rx="16" fill="#6bffc6" opacity=".16"/><rect x="62" y="152" width="100" height="12" rx="6" fill="#fff"/><rect x="62" y="176" width="70" height="12" rx="6" fill="#fff" opacity=".5"/><circle cx="160" cy="246" r="46" fill="#14d98a" opacity=".55" filter="url(#gl2)"/><circle cx="160" cy="246" r="46" fill="none" stroke="#6bffc6" stroke-width="5" opacity=".35"/><circle cx="160" cy="246" r="30" fill="none" stroke="#6bffc6" stroke-width="6" opacity=".6"/><circle cx="160" cy="246" r="17" fill="url(#gs2)"/></svg><span>Ta<b>Page</b></span></a>
-  <div class="links"><a href="#ejemplos">Ejemplos</a><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajamos</a><a href="#dudas">Dudas</a></div>
+  <div class="links"><a href="#ejemplos">Ejemplos</a><a href="#paquetes">Paquetes</a><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajamos</a><a href="#dudas">Dudas</a></div>
   <a class="nbtn" href="#contacto">Cuéntame tu negocio</a>
 </div></nav>
 
@@ -169,6 +189,30 @@ footer{padding:34px 0 40px;border-top:1px solid rgba(255,255,255,.06);color:var(
   </div>
 </div></section>
 
+<section id="paquetes"><div class="wrap">
+  <div class="eyebrow">Paquetes</div>
+  <h2>Así funciona tu página</h2>
+  <p class="sub">De la mesa o las redes de tu negocio a tu WhatsApp, en cuatro pasos.</p>
+  <div class="flow">
+    <div class="fs"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4"/></svg><b>El cliente escanea</b><span>Tu QR o tu link</span></div>
+    <div class="fs"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M9.5 8h5M9.5 11.5h5M9.5 15h3"/></svg><b>Ve tu menú</b><span>Con fotos y precios</span></div>
+    <div class="fs"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M3 4h2.5l2.2 10.5h10.3l2-7.5H7"/></svg><b>Arma su pedido</b><span>Carrito con el total</span></div>
+    <div class="fs"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.5-5.4A8.5 8.5 0 1 1 21 12Z"/><path d="M8.5 12.5l2.3 2.3 4.7-4.8"/></svg><b>Te llega a WhatsApp</b><span>Ordenado y listo</span></div>
+  </div>
+  <div class="pks" id="pks">
+    <article class="pk"><h3>Página de pedidos</h3><p class="d">Lo esencial para empezar a recibir pedidos.</p>
+      <ul><li>Menú o catálogo con fotos y precios</li><li>Carrito y pedido por WhatsApp</li><li>Tu logo, tus colores y tu tipografía</li><li>Link para tus redes y QR para imprimir</li><li>Una ronda de ajustes incluida</li></ul>
+      <div class="pr" data-p="basico">Cotización sin compromiso</div><a class="btn g" href="#contacto">Lo quiero</a></article>
+    <article class="pk rec"><span class="rb">Recomendado</span><h3>Página + inventario</h3><p class="d">Para que tú cambies precios y agotados sin llamarme.</p>
+      <ul><li>Todo lo de Página de pedidos</li><li>Hoja de Google para precios y «Agotado»</li><li>QR por mesa con número de mesa</li><li>Pedidos también por Messenger e Instagram</li><li>Te ayudo a publicarla y a imprimir tu QR</li></ul>
+      <div class="pr" data-p="completo">Cotización sin compromiso</div><a class="btn p" href="#contacto">Lo quiero</a></article>
+    <article class="pk"><h3>Tarjeta de fidelidad</h3><p class="d">Se suma a cualquier paquete.</p>
+      <ul><li>Sellos con tu logo y tus colores</li><li>Solo tú sellas, con tu PIN</li><li>Un sello por visita</li><li>Registro de cada sello con fecha y hora</li><li>Premio que se canjea una vez</li></ul>
+      <div class="pr" data-p="fidelidad">Se arma a la medida</div><a class="btn g" href="fidelidad/">Ver ejemplo</a></article>
+  </div>
+  <p class="sub" style="margin-top:16px;font-size:14px">También ofrecemos mantenimiento mensual: cambios de menú, ajustes y soporte. Cuéntame tu negocio y te armo la propuesta.</p>
+</div></section>
+
 <section id="servicios"><div class="wrap">
   <div class="eyebrow">Para crecer después</div>
   <h2>Servicios que se pueden sumar</h2>
@@ -221,6 +265,11 @@ footer{padding:34px 0 40px;border-top:1px solid rgba(255,255,255,.06);color:var(
 
 <a class="wa" href="#" id="waF" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg></a>
 <script>
+
+/* Para mostrar precios: cambia MOSTRAR_PRECIOS a true y pon tus montos */
+const MOSTRAR_PRECIOS=false;
+const PRECIOS={basico:"Desde $0 · pago único",completo:"Desde $0 · pago único",fidelidad:"Desde $0 al mes"};
+if(MOSTRAR_PRECIOS){document.querySelectorAll("[data-p]").forEach(e=>{if(PRECIOS[e.dataset.p])e.textContent=PRECIOS[e.dataset.p]})}
 const WA="529622279811";
 const wa=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
 document.getElementById("waF").href=wa("Hola, vi la página de TaPage y quiero información.");
